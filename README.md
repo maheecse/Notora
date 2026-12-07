@@ -1,160 +1,214 @@
-# 📘 Notora
+# Notora
 
-**Your Knowledge. Your Space.**
+### Your Knowledge. Your Space.
 
-Notora হলো students-এর জন্য একটা private notes workspace। ac.bd institutional email দিয়ে register করে, email verify করলে নিজের study notes cloud-এ রাখা যায়। প্রতিটি user শুধু নিজের notes দেখতে ও বদলাতে পারে।
+Notora is a private cloud-based note management workspace designed for students. It allows users with verified institutional email addresses (`@ac.bd`) to securely create, organize, search, and manage their study notes from any device.
 
-🔗 **Live Demo:** [https://notora-sandy.vercel.app](https://notora-sandy.vercel.app/)
+Each user has access only to their own notes, with Firebase Authentication and Firestore Security Rules enforcing access control.
 
----
-
-## ✨ Features
-
-- 🔐 **Institutional login:** শুধু `@ac.bd` (এবং subdomain, যেমন `@iiuc.ac.bd`) email দিয়ে register ও login করা যায়।
-- ✉️ **Email verification:** verify না করলে workspace-এ ঢোকা যায় না।
-- 🔁 **Password reset:** Firebase reset email দিয়ে password ফিরে পাওয়া যায়।
-- 🧭 **Protected routes:** `/dashboard` ও `/notes` শুধু verified user দেখতে পায়। Refresh দিলেও login থাকে।
-- 📝 **Notes CRUD:** note তৈরি, দেখা, edit ও delete (delete-এর আগে confirmation)।
-- 🏷️ **Note types:** Lecture Notes, Programming, Assignment, Exam Preparation, Research, Personal।
-- 🔍 **Search ও filter:** title বা content দিয়ে search, এবং type অনুযায়ী filter।
-- 📊 **Dashboard:** welcome message, মোট note, এই সপ্তাহের note, verification status, সাম্প্রতিক notes।
-- 📱 **Responsive design:** mobile, tablet ও desktop-এ সুন্দরভাবে চলে।
-- 🎨 **Modern UI:** glass effect, smooth animation, এবং motion কমাতে চাইলে তা বন্ধ থাকে।
-- 🛡️ **Secure by design:** Firestore Security Rules-এ owner-only access, `userId` ও `createdAt` বদলানো বন্ধ।
+**Live Demo:** https://notora-sandy.vercel.app/  
+**Repository:** https://github.com/maheecse/Notora
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-| Area       | Technology                               |
-| ---------- | ---------------------------------------- |
-| Frontend   | React 18, Vite, JavaScript (JSX)         |
-| Routing    | React Router DOM v6                      |
-| Styling    | Tailwind CSS 3                           |
-| Backend    | Firebase Authentication, Cloud Firestore |
-| UI helpers | lucide-react, sonner (toast)             |
-| Hosting    | Vercel                                   |
-
----
-
-## 📸 Screenshots
-
-| Landing page                     | Dashboard                               | My Notes                        |
-| -------------------------------- | --------------------------------------- | ------------------------------- |
-| ![Landing](screenshots/home.png) | ![Dashboard](screenshots/dashboard.png) | ![Notes](screenshots/notes.png) |
-
-> Screenshot-গুলো `screenshots/` ফোল্ডারে রাখুন।
+- **Institutional Authentication:** Registration and login restricted to `@ac.bd` email addresses, including subdomains such as `@iiuc.ac.bd`.
+- **Email Verification:** Users must verify their institutional email before accessing the workspace.
+- **Password Recovery:** Firebase-powered password reset functionality.
+- **Protected Routes:** Dashboard and Notes pages are accessible only to authenticated and verified users.
+- **Persistent Authentication:** Login sessions remain active across page refreshes.
+- **Notes Management:** Create, view, edit, and delete personal notes with deletion confirmation.
+- **Note Categories:** Lecture Notes, Programming, Assignment, Exam Preparation, Research, and Personal.
+- **Search and Filtering:** Search notes by title or content and filter them by category.
+- **Dashboard Overview:** Displays total notes, weekly activity, verification status, and recently created notes.
+- **Responsive Interface:** Optimized for mobile, tablet, and desktop screens.
+- **Modern UI:** Glassmorphism-inspired design, smooth animations, and reduced-motion support.
+- **Data Security:** Firestore Security Rules enforce owner-only access and prevent unauthorized changes to ownership and creation timestamps.
 
 ---
 
-## 📂 Project Structure
+## Technology Stack
 
-```
-notora/
+| Category       | Technology                       |
+| -------------- | -------------------------------- |
+| Frontend       | React 18, Vite, JavaScript (JSX) |
+| Routing        | React Router DOM v6              |
+| Styling        | Tailwind CSS 3                   |
+| Authentication | Firebase Authentication          |
+| Database       | Cloud Firestore                  |
+| UI Icons       | Lucide React                     |
+| Notifications  | Sonner                           |
+| Deployment     | Vercel                           |
+
+---
+
+## Project Structure
+
+```text
+Notora/
 ├── public/
 ├── src/
-│   ├── components/     # Navbar, Footer, AuthShell
-│   ├── context/        # AuthContext (onAuthStateChanged)
-│   ├── firebase/       # Firebase config (reads VITE_ env variables)
-│   ├── lib/            # validation, note type helpers
-│   ├── pages/          # Home, Login, Register, VerifyEmail, Dashboard, Notes, NotFound
-│   ├── routes/         # ProtectedRoute
-│   ├── services/       # authService, notesService
+│   ├── components/
+│   ├── context/
+│   ├── firebase/
+│   ├── lib/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
 ├── firestore.rules
 ├── vercel.json
 ├── .env.example
+├── .gitignore
 └── package.json
 ```
 
 ---
 
-## ⚙️ Installation
+## Getting Started
 
-**প্রয়োজন:** Node.js (LTS), npm, এবং একটা Firebase project।
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js (LTS)](https://nodejs.org/)
+- npm
+- A Firebase project
+
+### 1. Clone the Repository
 
 ```bash
-# 1. Repository clone করুন
-git clone https://github.com/<your-username>/Notera.git
-cd Notera
+git clone https://github.com/maheecse/Notora.git
+cd Notora
+```
 
-# 2. Dependencies install করুন
+### 2. Install Dependencies
+
+```bash
 npm install
+```
 
-# 3. Environment file তৈরি করুন
-cp .env.example .env     # Windows: copy .env.example .env
+### 3. Configure Environment Variables
 
-# 4. .env-এ আপনার Firebase config বসান, তারপর চালান
+Create a `.env` file in the project root using the example file:
+
+**Windows:**
+
+```bash
+copy .env.example .env
+```
+
+Add your Firebase configuration to `.env`:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+Get these values from:
+
+Firebase Console → Project Settings → General → Your apps.
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
 ```
 
-Browser-এ `http://localhost:5173` খুলুন।
+Open `http://localhost:5173` in your browser.
 
-**Production build:**
+### 5. Create a Production Build
 
 ```bash
 npm run build
+```
+
+To preview the production build locally:
+
+```bash
 npm run preview
 ```
 
 ---
 
-## 🔑 Environment Variables
+## Firebase Configuration
 
-`.env.example`-এর ৬টা variable `.env`-এ বসান। Firebase Console > Project settings > Your apps থেকে মানগুলো নিন।
+Notora uses Firebase Authentication and Cloud Firestore.
 
-```env
-VITE_FIREBASE_API_KEY=your_api_key_here
-VITE_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your-project-id
-VITE_FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=000000000000
-VITE_FIREBASE_APP_ID=1:000000000000:web:xxxxxxxxxxxx
+### Authentication Setup
+
+1. Open Firebase Console.
+2. Navigate to **Build → Authentication**.
+3. Select **Get started**.
+4. Enable the **Email/Password** sign-in provider.
+
+### Authorized Domains
+
+Navigate to:
+
+Authentication → Settings → Authorized domains.
+
+Add your Vercel deployment domain:
+
+```text
+notora-sandy.vercel.app
 ```
 
-> ⚠️ `.env` কখনো GitHub-এ push করবেন না। এটা `.gitignore`-এ আছে।
+Also keep `localhost` for local development.
 
----
+### Firestore Database
 
-## 🔥 Firebase Configuration
+1. Navigate to **Build → Firestore Database**.
+2. Create a Firestore database.
+3. Configure the database and deploy the provided security rules.
 
-1. **Authentication:** Build > Authentication > Get started, তারপর **Email/Password** চালু করুন।
-2. **Authorized domains:** Authentication > Settings > Authorized domains-এ `localhost` থাকে। Vercel domain (`notora-sandy.vercel.app`) যোগ করুন।
-3. **Firestore:** Build > Firestore Database > Create database, **production mode** বেছে নিন।
-4. **Rules:** Firestore > Rules-এ `firestore.rules`-এর লেখা পেস্ট করে **Publish** করুন।
+### Database Structure
 
-### Collection structure
+Notora uses a single Firestore collection named `notes`.
 
-Collection: `notes` (একমাত্র collection)
+| Field       | Data Type | Description                    |
+| ----------- | --------- | ------------------------------ |
+| `title`     | String    | Note title                     |
+| `content`   | String    | Note category and content      |
+| `userId`    | String    | Firebase Authentication UID    |
+| `createdAt` | Timestamp | Server-generated creation time |
 
-| Field       | Type      | বিবরণ                                      |
-| ----------- | --------- | ------------------------------------------ |
-| `title`     | string    | note-এর শিরোনাম                            |
-| `content`   | string    | প্রথম লাইনে `Type: <type>`, তারপর মূল লেখা |
-| `userId`    | string    | Firebase Auth UID                          |
-| `createdAt` | timestamp | server timestamp                           |
+The note category is stored as the first line of the `content` field.
 
 ### Firestore Security Rules
 
-```
+The rules below enforce verified institutional-user access and owner-only note operations.
+
+```javascript
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedInVerifiedInstitutional() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('.*@([a-z0-9-]+\\.)*ac\\.bd');
+        && request.auth.token.email.matches(
+          '.*@([a-z0-9-]+\\.)*ac\\.bd'
+        );
     }
 
     match /notes/{noteId} {
+
       allow read, delete: if signedInVerifiedInstitutional()
         && resource.data.userId == request.auth.uid;
 
       allow create: if signedInVerifiedInstitutional()
-        && request.resource.data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.keys().hasOnly([
+          'title', 'content', 'userId', 'createdAt'
+        ])
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.title is string
         && request.resource.data.content is string
@@ -162,7 +216,9 @@ service cloud.firestore {
 
       allow update: if signedInVerifiedInstitutional()
         && resource.data.userId == request.auth.uid
-        && request.resource.data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.keys().hasOnly([
+          'title', 'content', 'userId', 'createdAt'
+        ])
         && request.resource.data.userId == resource.data.userId
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.title is string
@@ -176,40 +232,67 @@ service cloud.firestore {
 }
 ```
 
----
+Copy the rules into:
 
-## 🚀 Deployment (Vercel)
+Firebase Console → Firestore Database → Rules.
 
-1. GitHub repository-টা Vercel-এ **Import** করুন।
-2. Framework: **Vite**। Build command: `npm run build`, Output: `dist`।
-3. **Environment Variables**-এ `VITE_FIREBASE_*` ৬টা যোগ করুন।
-4. **Deploy** চাপুন।
-5. Firebase-এ Vercel domain যোগ করুন (উপরের Authorized domains ধাপ)।
-
-`vercel.json` সব route-কে `index.html`-এ পাঠায়, তাই `/dashboard`-এ সরাসরি গেলেও 404 আসে না।
-
-> Environment variable বদলালে Vercel-এ **Redeploy** করতে হবে।
+Click **Publish** to apply them.
 
 ---
 
-## 🧪 Testing Checklist
+## Deployment
 
-- [ ] `@ac.bd` দিয়ে register, verification email আসে
-- [ ] Verify না করলে `/dashboard` বা `/notes`-এ ঢোকা যায় না
-- [ ] Login, তারপর page refresh দিলেও login থাকে
-- [ ] Note তৈরি, edit, delete (confirmation সহ)
-- [ ] Search ও type filter কাজ করে
-- [ ] Sign out-এর পরে private page বন্ধ থাকে
-- [ ] Mobile ও desktop-এ layout ঠিক থাকে
+Notora is deployed using Vercel.
+
+### Deploy with Vercel
+
+1. Push the project to GitHub.
+2. Open [Vercel](https://vercel.com/).
+3. Import the `maheecse/Notora` repository.
+4. Select **Vite** as the framework preset.
+5. Use the following build settings:
+
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Framework Preset | Vite            |
+| Build Command    | `npm run build` |
+| Output Directory | `dist`          |
+| Install Command  | `npm install`   |
+
+6. Add all six Firebase environment variables from `.env` under **Environment Variables**.
+7. Click **Deploy**.
+
+After deployment, add your Vercel domain to Firebase Authentication's Authorized Domains.
+
+**Important:** Whenever environment variables are changed in Vercel, trigger a new deployment for the changes to take effect.
+
+The included `vercel.json` handles SPA routing so that direct navigation and page refreshes on routes such as `/dashboard` and `/notes` work correctly.
 
 ---
 
-## 👤 Author
+## Testing Checklist
 
-**Maheecse**
+- [ ] Register using a valid `@ac.bd` institutional email.
+- [ ] Receive and complete email verification.
+- [ ] Verify that unverified users cannot access protected routes.
+- [ ] Log in and confirm authentication persists after refreshing.
+- [ ] Create, view, edit, and delete notes.
+- [ ] Test search and category filtering.
+- [ ] Confirm that users cannot access another user's notes.
+- [ ] Sign out and verify that protected pages are inaccessible.
+- [ ] Test the interface on mobile and desktop.
+- [ ] Verify that the deployed application works correctly.
 
 ---
 
-## 📄 License
+## Author
 
-এই project শিক্ষামূলক উদ্দেশ্যে তৈরি। CSE-2340 Software Development I, International Islamic University Chittagong (IIUC)।
+**Maheecse**  
+CSE Student  
+International Islamic University Chittagong (IIUC)
+
+---
+
+## License
+
+This project was developed for educational purposes as part of **CSE-2340: Software Development I** at International Islamic University Chittagong (IIUC).
