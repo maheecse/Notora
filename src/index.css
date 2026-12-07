@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg text-text antialiased min-h-screen;
+    background-image: radial-gradient(ellipse at top, rgba(52, 211, 153, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-accent/30; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border/70 bg-card/80 p-6 shadow-lg shadow-black/20 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-accent/10;
+  }
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-card/60 p-8 shadow-2xl shadow-black/40 backdrop-blur-xl;
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-bg/60 px-4 py-2.5 text-text placeholder:text-muted/60 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-lime-300 px-5 py-2.5 font-semibold text-bg shadow-lg shadow-accent/20 transition hover:scale-[1.02] hover:shadow-accent/40 active:scale-[0.98] disabled:opacity-50 disabled:hover:scale-100;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-2.5 text-text transition hover:border-accent/50 hover:bg-elevated;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
